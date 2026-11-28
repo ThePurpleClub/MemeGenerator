@@ -13,9 +13,20 @@ if (!current.includes('openssl-legacy-provider')) {
 }
 
 const script = process.argv[2];
+if (!script) {
+  console.error(
+    'Usage: node scripts/with-legacy-openssl.js <start|build> [react-scripts args...]'
+  );
+  process.exit(1);
+}
+
 const result = spawnSync(
   process.execPath,
-  [require.resolve('react-scripts/bin/react-scripts.js'), script],
+  [
+    require.resolve('react-scripts/bin/react-scripts.js'),
+    script,
+    ...process.argv.slice(3),
+  ],
   { stdio: 'inherit', env: process.env }
 );
 

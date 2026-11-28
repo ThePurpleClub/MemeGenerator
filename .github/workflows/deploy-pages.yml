@@ -36,6 +36,18 @@ jobs:
       - name: Build
         run: npm run build
 
+      # A rerun of an older workflow, or a manual run of an older ref, would
+      # otherwise publish that build after a newer master deploy and roll the
+      # live site back. Only the commit that is still master may be published.
+      - name: Confirm this commit is still master
+        run: |
+          git fetch --no-tags origin master
+          master_sha="$(git rev-parse origin/master)"
+          if [ "$master_sha" != "${{ github.sha }}" ]; then
+            echo "::error::Refusing to publish ${{ github.sha }} because master is now ${master_sha}. Run this workflow from the current master commit instead of rerunning the older one."
+            exit 1
+          fi
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
