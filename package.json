@@ -2,6 +2,7 @@
   "name": "capstone",
   "version": "0.1.0",
   "private": true,
+  "homepage": "https://thepurpleclub.github.io/MemeGenerator",
   "dependencies": {
     "@testing-library/jest-dom": "^4.2.4",
     "@testing-library/react": "^9.5.0",
@@ -11,8 +12,8 @@
     "react-scripts": "3.4.3"
   },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
+    "start": "node scripts/with-legacy-openssl.js start",
+    "build": "node scripts/with-legacy-openssl.js build",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },
