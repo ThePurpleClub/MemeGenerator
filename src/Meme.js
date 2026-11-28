@@ -7,8 +7,8 @@ class Meme extends Component{
         super()
         this.state= {
             topText: "",
-            bottonText: "",
-            randomImg : "http://i.imgflip.com/1bij.jpg", 
+            bottomText: "",
+            randomImg : "https://i.imgflip.com/1bij.jpg", 
             MemePics:[]
         }
         this.handleChange = this.handleChange.bind(this)
